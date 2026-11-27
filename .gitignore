@@ -1,0 +1,22 @@
+# MSVC / MinGW 编译产物
+*.exe
+*.obj
+*.ilk
+*.pdb
+*.exp
+*.lib
+*.res
+
+# 游戏运行时生成的存档与首次运行标记
+*.sav
+*.seen
+
+# 本地工具数据（非项目内容）
+.workbuddy/
+
+# 编辑器与系统
+.vs/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>自由造城 · 岚湾南岸 | Cityscape</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --panel:rgba(16,24,40,.88);--panel2:rgba(24,35,55,.9);--line:rgba(255,255,255,.13);
+  --txt:#eaf1fa;--muted:#9db0c9;--accent:#61d8a4;--gold:#ffcc73;--red:#ff7e7e;--blue:#7fb8ff;
+}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif;color:var(--txt)}
+body{background:linear-gradient(180deg,#a8d7ef 0%,#d8ebf4 42%,#e9f3e6 100%);transition:background .8s}
+body.night{background:linear-gradient(180deg,#080f26 0%,#142542 48%,#1d3550 100%)}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair;touch-action:none}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 12px 34px rgba(8,18,34,.28)}
+button{font-family:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:rgba(255,255,255,.06);border-radius:9px;transition:.16s}
+button:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.3)}
+button:active{transform:translateY(1px)}
+#top{position:absolute;left:14px;right:14px;top:12px;height:58px;display:flex;align-items:center;gap:14px;padding:0 14px;z-index:6}
+.brand{display:flex;align-items:center;gap:10px;min-width:186px}
+.logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#5ad2a0,#3a8fd0);display:grid;place-items:center;font-weight:800;font-size:14px;letter-spacing:1px;color:#08203a;box-shadow:0 4px 14px rgba(60,180,160,.35)}
+.brand b{display:block;font-size:15px;letter-spacing:1px}
+.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.4px;margin-top:2px}
+.stats{display:flex;gap:6px;flex:1;justify-content:center;flex-wrap:nowrap;overflow:hidden}
+.stat{padding:6px 12px;border-radius:9px;background:rgba(255,255,255,.05);min-width:92px}
+.stat span{display:block;font-size:10px;color:var(--muted);letter-spacing:.5px}
+.stat b{display:block;font-size:15px;font-variant-numeric:tabular-nums;margin-top:1px;white-space:nowrap}
+.stat b.good{color:var(--accent)}.stat b.warn{color:var(--gold)}.stat b.bad{color:var(--red)}
+.acts{display:flex;gap:6px;align-items:center}
+.acts button{height:34px;padding:0 11px;font-size:12px;white-space:nowrap}
+.acts button.on{background:rgba(97,216,164,.22);border-color:rgba(97,216,164,.6);color:#b9f4d9}
+#tools{position:absolute;left:14px;top:82px;bottom:60px;width:210px;padding:12px;z-index:5;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
+#tools::-webkit-scrollbar,#info::-webkit-scrollbar,#chronBody::-webkit-scrollbar{width:5px}
+#tools::-webkit-scrollbar-thumb,#info::-webkit-scrollbar-thumb,#chronBody::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:4px}
+.ph{font-size:11px;color:var(--muted);letter-spacing:1.5px;margin:2px 0 9px;display:flex;justify-content:space-between;align-items:center}
+.ph em{font-style:normal;font-size:10px;letter-spacing:0;color:#6f829d}
+#toolList{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px}
+.tool{padding:7px 4px 6px;text-align:center;background:rgba(255,255,255,.045);border-radius:10px;position:relative;min-height:74px}
+.tool .ic{height:28px;display:grid;place-items:center}
+.tool .ic svg{width:27px;height:27px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+.tool .tn{display:block;font-size:11px;margin-top:2px;white-space:nowrap}
+.tool .tc{display:block;font-size:10px;color:var(--gold);margin-top:1px;font-variant-numeric:tabular-nums}
+.tool.sel{background:rgba(97,216,164,.18);border-color:var(--accent);box-shadow:inset 0 0 0 1px rgba(97,216,164,.25),0 3px 12px rgba(97,216,164,.15)}
+.tool .kbd{position:absolute;top:3px;left:4px;font-size:8px;color:#6f829d}
+.sw{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--muted);margin:7px 0;cursor:pointer}
+.sw input{accent-color:var(--accent);width:13px;height:13px}
+#tools .wide{width:100%;height:30px;font-size:11px;margin-top:6px}
+#info{position:absolute;right:14px;top:82px;width:232px;max-height:calc(100% - 150px);padding:12px;z-index:5;overflow-y:auto}
+.kv{display:flex;justify-content:space-between;font-size:11px;padding:4px 0;border-bottom:1px dashed rgba(255,255,255,.07);color:var(--muted)}
+.kv b{color:var(--txt);font-weight:600;font-variant-numeric:tabular-nums}
+.bar{height:6px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden;margin:3px 0 9px}
+.bar i{display:block;height:100%;border-radius:4px;transition:width .4s}
+.dm{font-size:11px;color:var(--muted);display:flex;justify-content:space-between}
+#log{font-size:10.5px;line-height:1.55;max-height:150px;overflow-y:auto;color:#b9c9de}
+#log div{padding:4px 0;border-bottom:1px dashed rgba(255,255,255,.07)}
+#log span{color:#6f829d;margin-right:5px}
+#bottom{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;z-index:5;padding:8px 16px;font-size:11px;display:flex;gap:16px;align-items:center;max-width:calc(100% - 520px);white-space:nowrap}
+#bottom #hint{color:var(--txt);overflow:hidden;text-overflow:ellipsis}
+#bottom .keys{color:var(--muted);font-size:10px}
+#tip{position:absolute;z-index:8;pointer-events:none;padding:7px 10px;font-size:11px;line-height:1.5;border-radius:8px;background:rgba(10,18,32,.92);border:1px solid var(--line);display:none;max-width:220px;box-shadow:0 8px 22px rgba(0,0,0,.3)}
+#tip b{color:var(--gold)}
+#card{position:absolute;z-index:9;width:250px;padding:13px;display:none;font-size:11.5px;line-height:1.6}
+#card h3{margin:0 0 2px;font-size:14px}
+#card .tag{color:var(--accent);font-size:10px;letter-spacing:1px}
+#card p{color:#c6d5e8;margin:8px 0}
+#card .row{display:flex;justify-content:space-between;border-bottom:1px dashed rgba(255,255,255,.08);padding:3px 0;color:var(--muted)}
+#card .row b{color:var(--txt)}
+#card .btns{display:flex;gap:6px;margin-top:10px}
+#card .btns button{flex:1;height:29px;font-size:11px}
+#card .close{position:absolute;right:8px;top:7px;border:0;background:none;font-size:16px;color:var(--muted);padding:0 4px}
+#brief{position:absolute;right:14px;bottom:60px;width:288px;z-index:9;padding:14px;display:none;animation:slide .35s ease}
+@keyframes slide{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+#brief .from{font-size:10px;color:var(--accent);letter-spacing:1.2px}
+#brief h3{margin:5px 0 7px;font-size:15px}
+#brief p{font-size:11.5px;line-height:1.65;color:#cadaee;margin:0 0 11px;white-space:pre-line}
+#brief .opt{display:block;width:100%;text-align:left;padding:8px 10px;margin-bottom:6px;font-size:11.5px;line-height:1.4}
+#brief .opt small{display:block;color:var(--muted);font-size:10px;margin-top:2px}
+#brief .foot{font-size:10px;color:#6f829d;margin-top:4px}
+#toasts{position:absolute;top:80px;left:50%;transform:translateX(-50%);z-index:20;display:flex;flex-direction:column;gap:7px;align-items:center;pointer-events:none}
+.toast{padding:8px 15px;border-radius:20px;background:rgba(12,22,38,.92);border:1px solid var(--line);font-size:11.5px;box-shadow:0 6px 20px rgba(0,0,0,.3);animation:slide .3s}
+.toast.good{border-color:rgba(97,216,164,.6);color:#b9f4d9}.toast.bad{border-color:rgba(255,126,126,.6);color:#ffc0c0}
+#modal{position:absolute;inset:0;z-index:30;display:grid;place-items:center;background:rgba(5,12,24,.62);backdrop-filter:blur(5px)}
+#modal.hidden{display:none}
+#modal .box{width:min(560px,92vw);max-height:86vh;overflow-y:auto;padding:26px 28px}
+#modal h1{margin:0 0 4px;font-size:25px;letter-spacing:2px}
+#modal .sub{color:var(--accent);font-size:11px;letter-spacing:2px;margin-bottom:18px}
+#modal p{font-size:12.5px;line-height:1.85;color:#c9d8ea;margin:0 0 12px}
+#modal .quote{border-left:2px solid var(--accent);padding:8px 0 8px 13px;color:#e6f1ff;font-size:12.5px;line-height:1.8;background:rgba(97,216,164,.06);margin:14px 0}
+#modal h2{font-size:13px;margin:18px 0 8px;color:var(--gold)}
+#modal ul{margin:0;padding-left:18px;font-size:12px;line-height:1.9;color:#c9d8ea}
+#modal .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 4px}
+#modal .grid button{height:38px;font-size:12px}
+#modal .prim{background:linear-gradient(135deg,#4fbf95,#3d95c9);border:0;color:#062033;font-weight:700}
+.chap{padding:9px 0;border-bottom:1px dashed rgba(255,255,255,.08);font-size:11.5px}
+.chap b{color:var(--gold)}
+.chap.locked{opacity:.42}
+.chap p{margin:4px 0 0;font-size:11px;color:#aebfd5;line-height:1.65}
+.hl{color:var(--accent)}
+@media(max-width:1100px){#info{display:none}#bottom{max-width:calc(100% - 260px)}.stats .stat:nth-child(5){display:none}}
+@media(max-width:760px){#tools{width:160px;top:76px}#toolList{grid-template-columns:1fr 1fr}.brand{min-width:120px}.stats{display:none}#bottom{max-width:calc(100% - 190px)}.acts button{padding:0 7px}}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+
+<header id="top" class="panel">
+  <div class="brand"><div class="logo">CS</div><div><b>自由造城</b><small>岚湾南岸 · 2026</small></div></div>
+  <div class="stats">
+    <div class="stat"><span>资金</span><b id="sMoney">¥60,000</b></div>
+    <div class="stat"><span>常住人口</span><b id="sPop">0</b></div>
+    <div class="stat"><span>日期</span><b id="sDate">2026年1月</b></div>
+    <div class="stat"><span>市民满意度</span><b id="sHappy">72%</b></div>
+    <div class="stat"><span>电力</span><b id="sPower">0 / 0</b></div>
+  </div>
+  <div class="acts">
+    <button id="btnSpeed" title="暂停 / 加速">1×</button>
+    <button id="btnNight" title="昼夜切换 (N)">夜晚</button>
+    <button id="btnView" title="全览地图 (F)">全览</button>
+    <button id="btnStory" title="城市纪事">纪事</button>
+    <button id="btnHelp" title="帮助">?</button>
+  </div>
+</header>
+
+<aside id="tools" class="panel">
+  <div class="ph">建造工具 <em>点击 / 拖拽</em></div>
+  <div id="toolList"></div>
+  <div class="ph">模式</div>
+  <label class="sw"><input type="checkbox" id="cbSandbox" checked> 无限资金 · 自由沙盒</label>
+  <label class="sw"><input type="checkbox" id="cbAuto"> 自动昼夜循环</label>
+  <label class="sw"><input type="checkbox" id="cbGrid" checked> 显示地块网格</label>
+  <div class="ph" style="margin-top:14px">城市</div>
+  <button class="wide" id="btnSave">保存进度</button>
+  <button class="wide" id="btnLoad">读取进度</button>
+  <button class="wide" id="btnDemo">生成示范街区</button>
+  <button class="wide" id="btnClear">清空地图</button>
+</aside>
+
+<aside id="info" class="panel">
+  <div class="ph">城市概况</div>
+  <div class="kv"><span>月度收入</span><b id="iIn">+¥0</b></div>
+  <div class="kv"><span>月度支出</span><b id="iOut">-¥0</b></div>
+  <div class="kv"><span>净现金流</span><b id="iNet">¥0</b></div>
+  <div class="kv"><span>建筑 / 道路</span><b id="iBld">0 / 0</b></div>
+  <div class="kv"><span>就业岗位</span><b id="iJob">0</b></div>
+  <div class="kv"><span>供电率</span><b id="iElec">100%</b></div>
+  <div class="ph" style="margin-top:14px">发展需求</div>
+  <div id="demands"></div>
+  <div class="ph" style="margin-top:8px">城市动态</div>
+  <div id="log"></div>
+</aside>
+
+<div id="bottom" class="panel"><span id="hint"></span><span class="keys">左键 建造 · 右键/中键 拖动 · 滚轮 缩放 · 空格 暂停 · R 马路 · X 拆除 · I 查询</span></div>
+<div id="tip"></div>
+<div id="card" class="panel"></div>
+<div id="brief" class="panel"></div>
+<div id="toasts"></div>
+
+<div id="modal" class="hidden"><div class="box panel" id="modalBox"></div></div>
+
+<script>
+"use strict";
+/* ============================================================
+   自由造城 · 岚湾南岸  —  单文件等距沙盒城市建造
+   ============================================================ */
+const GRID = 48, TW = 64, TH = 32, N = GRID * GRID;
+const DIRS = [[1,0],[-1,0],[0,1],[0,-1]];
+const SAVE_KEY = "cityscape_lanwan_v1";
+
+/* ---------- 建筑数据与背景档案 ---------- */
+const DEFS = {
+  road:   {n:"马路", g:"基础", c:10, up:.12, type:"road", col:"#5d6878", w:1, h:0,
+    lore:"市政批复里唯一写死的一句：先修路。2026 年 3 月铺下第一车沥青，最早的车辙是混凝土搅拌车留下的。"},
+  bulldoze:{n:"拆除", g:"基础", c:0, type:"tool", col:"#e06b6b", w:0, h:0,
+    lore:"拆迁办的陈姐说过：推倒之前，得先知道这地方原来站着什么。拆除返还三成成本。"},
+  inspect:{n:"查询", g:"基础", c:0, type:"tool", col:"#7fb8ff", w:0, h:0,
+    lore:"档案室把每一栋楼的来历都记着。点一栋看看它的故事、状态，还能升级或拆除。"},
+
+  house:  {n:"独栋住宅", g:"住宅", c:120, up:1, cap:14, power:2, h:24, w:.70, type:"res", col:"#e7b589",
+    lore:"给回迁户盖的两层小楼，带一方院子。第一户搬进来那天，把旧门牌钉在了新墙上。"},
+  apart:  {n:"公寓楼", g:"住宅", c:420, up:3, cap:52, power:6, h:56, w:.78, type:"res", col:"#d99b78",
+    lore:"六层带电梯，一梯四户。租客多是刚在南岸上班的年轻人，夜里阳台的灯亮到很晚。"},
+  rtower: {n:"住宅高塔", g:"住宅", c:1100, up:8, cap:140, power:16, h:116, w:.74, type:"res", col:"#d8a2a0",
+    lore:"三十四层，落地窗正对旧港的起重机。售楼书写着「看得见江的人」，房价也因此贵了一截。"},
+
+  shop:   {n:"街边商铺", g:"商业", c:220, up:1.5, jobs:14, tax:26, power:3, h:22, w:.82, type:"com", col:"#6fc2c4",
+    lore:"一楼是便利店和咖啡，二楼住着店主。凌晨两点还亮着灯，成了夜班公交司机认路的坐标。"},
+  mall:   {n:"购物中心", g:"商业", c:850, up:5, jobs:60, tax:105, power:12, h:42, w:.90, type:"com", col:"#4fa9bf",
+    lore:"由旧仓库的钢架改造而来，中庭留了一根没拆的行车梁。周末这里最挤，也最像一座城市。"},
+  factory:{n:"都市工厂", g:"商业", c:600, up:4, jobs:45, tax:80, power:14, h:30, w:.88, type:"ind", col:"#a49886", poll:1,
+    lore:"无尘车间，做智能家电的组装。噪音不大，但街坊总嫌货车占道；它给南岸带来第一批稳定岗位。"},
+
+  office: {n:"写字楼", g:"办公", c:700, up:4, jobs:36, tax:95, power:9, h:70, w:.76, type:"off", col:"#6d9cd8",
+    lore:"玻璃幕墙，八部电梯。入驻的第一家公司做的是港口调度软件，员工平均年龄二十九岁。"},
+  hq:     {n:"总部大楼", g:"办公", c:2200, up:12, jobs:110, tax:280, power:24, h:140, w:.78, type:"off", col:"#5b83c9",
+    lore:"某家新能源企业把总部搬来了南岸，楼顶 logo 夜里发光。规划局为此专门开了三次会。"},
+  tower:  {n:"地标塔", g:"办公", c:6000, up:30, jobs:200, tax:600, power:40, h:208, w:.80, type:"off", col:"#4b6fc0",
+    lore:"六十二层，观景层在 48 楼。争议很大：有人说它终于给了南岸一条天际线，有人说旧港不该被这么高的东西俯视。"},
+
+  park:   {n:"口袋公园", g:"公共", c:90, up:2, radius:3, h:0, w:1, type:"park", col:"#5fae67",
+    lore:"半块街角地，几棵保留下来的银杏、一条环形步道和六张长椅。成本不高，却最常被写进居民意见里。"},
+  school: {n:"社区学校", g:"公共", c:550, up:12, radius:5, jobs:10, h:26, w:.84, type:"service", col:"#e0c46a",
+    lore:"九年一贯制，操场刷成蓝色。开学第一天堵了整条路，家长群里却都在笑。"},
+  hospital:{n:"区中心医院",g:"公共", c:900, up:20, radius:6, jobs:24, tax:0, h:36, w:.86, type:"service", col:"#e3e8ec",
+    lore:"从老城区迁来的分院，急诊灯 24 小时不熄。医护人员最关心的是门口那条路够不够宽。"},
+  fire:   {n:"消防站", g:"公共", c:650, up:14, radius:6, jobs:8, h:22, w:.84, type:"service", col:"#d96b5c",
+    lore:"三辆车库门朝主干道。队长要求路口不能种大树，说「出车那几秒比什么都贵」。"},
+  plant:  {n:"清洁能源站",g:"公共", c:1600, up:18, gen:180, h:38, w:.88, type:"power", col:"#8e9bb0", poll:.5,
+    lore:"燃气调峰加屋顶光伏，取代了江边那座退休的小火电厂。烟囱只是装饰，冒的是水蒸气。"}
+};
+const GROUPS = [
+  ["基础", ["road","bulldoze","inspect"]],
+  ["住宅", ["house","apart","rtower"]],
+  ["商业 · 产业", ["shop","mall","factory"]],
+  ["办公 · 天际线", ["office","hq","tower"]],
+  ["公共服务", ["park","school","hospital","fire","plant"]]
+];
+const FLAT = GROUPS.reduce((a,g)=>a.concat(g[1]),[]);
+
+/* ---------- 现代故事：章节 ---------- */
+const CHAPTERS = [
+  {t:"01 · 一片填海地", cond:s=>s.roads>=1,
+   p:"2026 年 1 月。岚湾市南岸，十二年前围海造出的地一直空着，只有野草和几排旧仓库。市规划局把这片地交到你手上，批复只有一句话：先修路，剩下的你自己定。你手里有一笔启动资金，和一张空白的地形图。"},
+  {t:"02 · 路网成形", cond:s=>s.roads>=14,
+   p:"第一条路接通了第二个路口。测绘队的林工发来消息：「路一画出来，地就开始有脾气了——哪儿该密、哪儿该留空，它自己会告诉你。」南岸开始有了街区的形状。"},
+  {t:"03 · 第一盏灯", cond:s=>s.pop>=180,
+   p:"夜里从江对岸看过来，南岸终于不是黑的了。便利店老板把打烊时间从十点改到凌晨两点，说「有人走动，灯就值得开着」。"},
+  {t:"04 · 街区有了名字", cond:s=>s.buildings>=22,
+   p:"民政局来征求意见，问这片新街区叫什么。居民在群里吵了三天，最后定下「南岸里」——一个很普通的地名，但所有人都记得它原来什么都没有。"},
+  {t:"05 · 天际线", cond:s=>s.tall>=1,
+   p:"第一栋百米高楼封顶那天，本地摄影论坛炸了锅。有人拍到它与旧港起重机同框：一个正在退场，一个刚刚亮灯。你收到了一封措辞客气的信，提醒别忘了地面上的街道。"},
+  {t:"06 · 南岸新城", cond:s=>s.pop>=1400,
+   p:"三年过去了……或者说，只是这座城在你手里长起来的那些月份。早高峰开始堵车，学校要扩班，江边步道有人跑步。批复上那句「剩下的你自己定」，现在听起来像一句很重的托付。"}
+];
+/* ---------- 现代故事：新闻简报 / 抉择 ---------- */
+const EVENTS = [
+  {id:"e_night", from:"施工队 · 老赵", title:"第一车混凝土", text:"夜里十点，搅拌车还停在路口。老赵问：要不要加个夜班，路能早两天通？\n「工人是肯干的，就是隔壁临时板房里已经有人睡了。」",
+   cond:s=>s.roads>=4,
+   opts:[
+    {l:"加夜班，赶工期", d:"支出 ¥900，居民有点意见", e:{money:-900,mood:-5}, r:"路提前通了。第二天有人在意见箱里塞了张纸条：请让夜里安静一点。"},
+    {l:"按点收工", d:"满意度 +4", e:{mood:4}, r:"老赵把车灯关了，收工。工期没变，但板房那晚睡得很好。"}]},
+  {id:"e_tree", from:"社区代表 · 陈姐", title:"旧码头的银杏", text:"规划路上有一棵老银杏，是旧码头工人 1998 年种的。陈姐带着二十几个签名来找你：\n「不是说不能动，就是想问一句，能不能绕一绕。」",
+   cond:s=>s.roads>=8,
+   opts:[
+    {l:"改道，围着树建个公园", d:"支出 ¥500，满意度 +8", e:{money:-500,mood:8}, r:"路拐了个不太经济的小弯。秋天一到，那片黄叶成了南岸里最好看的地方。"},
+    {l:"移栽到别处", d:"获得 ¥400 补偿款", e:{money:400,mood:-3}, r:"树活了，也搬得挺远。陈姐没再说什么，只是后来很少提这棵树。"}]},
+  {id:"e_bus", from:"市公交集团", title:"17 路延长线", text:"公交集团想把手 17 路终点站延到南岸，但需要一块场站地和一笔配套。\n「你们那边现在晚上还有人走吗？」对方在电话里问。",
+   cond:s=>s.pop>=120,
+   opts:[
+    {l:"配套拨款，把线拉进来", d:"支出 ¥1200，人口 +60，满意度 +6", e:{money:-1200,pop:60,mood:6}, r:"末班车 23:10。第一批坐到终点的是下晚班的便利店店员。"},
+    {l:"再等等，先算了", d:"无支出", e:{mood:-2}, r:"对方说「那明年再聊」。南岸的夜里，还是只有私家车的灯。"}]},
+  {id:"e_power", from:"清洁能源站 · 值班室", title:"夏夜用电峰值", text:"连续高温，空调负荷把供电曲线顶到红线。值班室问要不要外购一批临时电。",
+   cond:s=>s.use>=40,
+   opts:[
+    {l:"外购应急电，保供", d:"支出 ¥1500，临时增供电", e:{money:-1500,extraGen:120,mood:3}, r:"那晚全城的灯都没暗。账单很难看，但没人投诉。"},
+    {l:"分区限电两小时", d:"满意度 -8", e:{mood:-8}, r:"九点到十一点，几栋楼轮流暗下去。有人在阳台上点了蜡烛，拍了照。"}]},
+  {id:"e_dev", from:"开发商 · 周总", title:"一栋更高的楼", text:"周总带着效果图来：想在江边再立一栋超高层，愿意出平整费和一笔赞助。\n「南岸缺个能上杂志封面的东西。」",
+   cond:s=>s.buildings>=12,
+   opts:[
+    {l:"接受，签了意向", d:"资金 +¥2600，满意度 -5", e:{money:2600,mood:-5}, r:"效果图挂上了围挡。评论区有人问：江边的风，还能吹到后面的巷子吗？"},
+    {l:"压一压高度，先缓缓", d:"满意度 +5", e:{mood:5}, r:"周总收起图纸，说下次带个矮一点的方案。街道暂时还是原来的尺度。"}]},
+  {id:"e_market", from:"南岸里居民群", title:"要不要一个菜市场", text:"群里吵起来了：年轻人想要生鲜配送柜，老人想要有摊主能讲价的菜市场。\n「买菜这事，能不能别只讲效率。」",
+   cond:s=>s.pop>=260,
+   opts:[
+    {l:"划块地给菜市场", d:"支出 ¥700，满意度 +9", e:{money:-700,mood:9}, r:"早市六点开，卖鱼的老周认得住每一户。后来配送柜也装上了，在门口。"},
+    {l:"交给商业配套解决", d:"一次性收益 ¥900，满意度 -2", e:{money:900,mood:-2}, r:"生鲜店开了，明亮、整齐、扫码即走。老人还是多走两站去别处买。"}]},
+  {id:"e_rain", from:"市政养护 · 工单 0431", title:"一场夜雨之后", text:"新铺的一段路出现了积水，养护队报了工单：地下管网是十二年前的标准，接口有点老。",
+   cond:s=>s.roads>=20,
+   opts:[
+    {l:"连夜抢修，顺带换管", d:"支出 ¥1100，满意度 +5", e:{money:-1100,mood:5}, r:"天亮前铺完。工单结案备注里写着：这次把下一场雨也一起修了。"},
+    {l:"先摆警示牌", d:"满意度 -4", e:{mood:-4}, r:"积水两天后自己退了。警示牌在那儿又站了一个星期。"}]},
+  {id:"e_photo", from:"本地晚报 · 城市版", title:"一张被转疯的照片", text:"记者拍到新楼与旧港吊机同框，标题叫《两个年代在同一个黄昏》。报社问能不能办一场周末市集，做一期专题。",
+   cond:s=>s.tall>=1,
+   opts:[
+    {l:"办市集，让热闹进来", d:"资金 +¥800，人口 +40", e:{money:800,pop:40}, r:"那个周末来了三千多人。旧吊机底下第一次排起了买咖啡的队。"},
+    {l:"婉拒，保持安静", d:"满意度 +3", e:{mood:3}, r:"照片还是登了，只是没有市集。居民说，这样也挺好。"}]},
+  {id:"e_annual", from:"市政府办公厅", title:"南岸年度简报", text:"年终，办公厅要一行可以写进报告的总结。林工把表格推过来，问你想填什么。",
+   cond:s=>s.months>=14,
+   opts:[
+    {l:"「路与灯都通了」", d:"满意度 +6", e:{mood:6}, r:"报告里那行字很朴素。林工说，比「实现跨越式发展」好。"},
+    {l:"「招商与人口双增」", d:"资金 +¥1800", e:{money:1800,mood:-2}, r:"数字很好看。陈姐在群里回了一个点头的表情。"}]}
+];
+
+/* ---------- 状态 ---------- */
+const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+let W=0,H=0,DPR=1;
+const cells = new Array(N);
+const state = {
+  money:60000, pop:0, months:0, speed:1, tool:"road", z:.9, ox:0, oy:0,
+  night:false, auto:false, sandbox:true, grid:true, showHelp:true,
+  hover:null, selected:null, panning:false, painting:false,
+  lastCell:"", mood:0, extraGen:0, chapters:0, seen:{}, pending:null, briefUntil:0,
+  log:[], stats:{}, cars:[], lastSim:0, lastCar:0, lastUi:0, lastSave:0, anim:0
+};
+
+function initCells(){
+  for(let j=0;j<GRID;j++) for(let i=0;i<GRID;i++){
+    const k=j*GRID+i;
+    cells[k]={b:null, tree: (Math.abs(i-GRID/2)<7&&Math.abs(j-GRID/2)<7)?false:hash(i,j,7)<.075};
+  }
+}
+function idx(i,j){return j*GRID+i}
+function at(i,j){return (i<0||j<0||i>=GRID||j>=GRID)?null:cells[idx(i,j)]}
+function hash(i,j,s){let n=(i*374761393+j*668265263+s*1442695041)|0;n=(n^(n>>13))*1274126177|0;return ((n^(n>>16))>>>0)/4294967296}
+function clamp(v,a,b){return v<a?a:v>b?b:v}
+function fmt(n){return Math.round(n).toLocaleString("zh-CN")}
+function yen(n){return (n<0?"-¥":"¥")+fmt(Math.abs(n))}
+
+/* ---------- 颜色 ---------- */
+let colorCache=new Map(), dim=1;
+function setDim(v){if(dim!==v){dim=v;colorCache.clear()}}
+function C(hex){
+  const key=hex+"|"+dim.toFixed(2);
+  let v=colorCache.get(key); if(v) return v;
+  if(typeof hex!=="string"||hex[0]!=="#" ){v=hex;}
+  else if(dim===1){v=hex;}
+  else{
+    let r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);
+    // 夜间偏蓝
+    r=Math.round(r*dim+8*(1-dim)); g=Math.round(g*dim+16*(1-dim)); b=Math.round(b*dim+40*(1-dim));
+    v="rgb("+clamp(r,0,255)+","+clamp(g,0,255)+","+clamp(b,0,255)+")";
+  }
+  colorCache.set(key,v); return v;
+}
+function shade(hex,k){
+  if(typeof hex!=="string"||hex[0]!=="#") return hex;
+  let r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);
+  if(k>=0){r+= (255-r)*k;g+=(255-g)*k;b+=(255-b)*k;} else {r*=(1+k);g*=(1+k);b*=(1+k);}
+  return "#"+[r,g,b].map(x=>clamp(Math.round(x),0,255).toString(16).padStart(2,"0")).join("");
+}
+function poly(pts,fill,stroke,lw){
+  ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);
+  for(let k=1;k<pts.length;k++)ctx.lineTo(pts[k][0],pts[k][1]);
+  ctx.closePath();
+  if(fill){ctx.fillStyle=fill;ctx.fill()}
+  if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw||1;ctx.stroke()}
+}
+function diamond(cx,cy,ww,hh){return [[cx,cy-hh],[cx+ww,cy],[cx,cy+hh],[cx-ww,cy]]}
+
+/* ---------- 投影 ---------- */
+function project(x,y){return [(x-y)*TW*.5*state.z+state.ox,(x+y)*TH*.5*state.z+state.oy]}
+function screenToWorld(sx,sy){
+  const a=(sx-state.ox)/(TW*.5*state.z), b=(sy-state.oy)/(TH*.5*state.z);
+  return {a:a,b:b,x:(a+b)/2,y:(b-a)/2};
+}
+function pick(sx,sy){
+  const w=screenToWorld(sx,sy), p=Math.round(w.a), q=Math.round(w.b);
+  const i=Math.floor((p+q)/2), j=Math.floor((q-p)/2);
+  return (i>=0&&j>=0&&i<GRID&&j<GRID)?{i:i,j:j}:null;
+}
+function viewRange(){
+  const pad=280*state.z;
+  const pts=[[0,-pad],[W,-pad],[W,H+90*state.z],[0,H+90*state.z]];
+  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+  for(const p of pts){const w=screenToWorld(p[0],p[1]);x0=Math.min(x0,w.x);x1=Math.max(x1,w.x);y0=Math.min(y0,w.y);y1=Math.max(y1,w.y)}
+  return {i0:clamp(Math.floor(x0)-2,0,GRID-1),i1:clamp(Math.ceil(x1)+2,0,GRID-1),
+          j0:clamp(Math.floor(y0)-2,0,GRID-1),j1:clamp(Math.ceil(y1)+2,0,GRID-1)};
+}
+function resetView(all){
+  if(all){
+    const availW=Math.max(420,W-500), availH=Math.max(320,H-190);
+    state.z=clamp(Math.min(availW/(GRID*TW),availH/(GRID*TH)),.22,1.1);
+  } else state.z=.9;
+  state.ox=W/2;
+  state.oy=H/2-(GRID/2*TH*state.z);
+}
+function resize(){
+  const oldW=W,oldH=H;
+  W=window.innerWidth;H=window.innerHeight;DPR=Math.min(window.devicePixelRatio||1,2);
+  cv.width=W*DPR;cv.height=H*DPR;cv.style.width=W+"px";cv.style.height=H+"px";
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  if(oldW){state.ox+=(W-oldW)/2;state.oy+=(H-oldH)/2}
+}
+
+/* ---------- 建造 ---------- */
+function lvlScale(b){return 1+.55*(b.l-1)}
+function cost(id){return DEFS[id].c}
+function upCost(b){return Math.round(DEFS[b.id].c*.9*b.l*(1+.3*(b.l-1)))}
+function setTool(id){
+  state.tool=id; document.querySelectorAll(".tool").forEach(e=>e.classList.toggle("sel",e.dataset.id===id));
+  const d=DEFS[id];
+  document.getElementById("hint").textContent=d.n+" · "+d.lore;
+  hideCard();
+}
+function place(i,j){
+  const c=at(i,j); if(!c) return;
+  const t=state.tool;
+  if(t==="inspect"){ showCard(i,j); return }
+  if(t==="bulldoze"){
+    if(c.b){
+      const d=DEFS[c.b.id], back=Math.round(d.c*.3*lvlScale(c.b));
+      c.b=null; if(!state.sandbox) state.money+=back;
+      if(back>0) toast("拆除完成，回收 "+yen(back),"good");
+    } else if(c.tree){c.tree=false}
+    return;
+  }
+  if(c.b) return;
+  const d=DEFS[t];
+  if(!state.sandbox && state.money<d.c){toast("资金不足，需要 "+yen(d.c),"bad");return}
+  if(!state.sandbox) state.money-=d.c;
+  c.tree=false;
+  c.b={id:t,l:1,s:Math.floor(Math.random()*1e6),t:state.anim,active:false,eff:1};
+  if(t!=="road"&&!hasRoad(i,j)) toast("这栋楼还没接上马路","bad");
+}
+function hasRoad(i,j){
+  for(const d of DIRS){const c=at(i+d[0],j+d[1]);if(c&&c.b&&c.b.id==="road")return true}
+  return false;
+}
+function upgrade(i,j){
+  const b=at(i,j).b; if(!b||b.id==="road"||b.l>=3)return;
+  const c=upCost(b);
+  if(!state.sandbox&&state.money<c){toast("升级需要 "+yen(c),"bad");return}
+  if(!state.sandbox)state.money-=c;
+  b.l++;b.t=state.anim;toast(DEFS[b.id].n+" 升级到 Lv."+b.l,"good");showCard(i,j);
+}
+
+/* ---------- 城市模拟 ---------- */
+function compute(apply){
+  const coverP=new Float32Array(N),coverS=new Float32Array(N),poll=new Float32Array(N);
+  let gen=0,use=0,roads=0,buildings=0,tall=0,upkeep=0,taxBase=0,jobs=0,resCap=0,resCount=0;
+  for(let j=0;j<GRID;j++)for(let i=0;i<GRID;i++){
+    const c=cells[idx(i,j)],b=c.b; if(!b)continue;
+    const d=DEFS[b.id],L=lvlScale(b),k=idx(i,j);
+    b.active=(b.id==="road")||hasRoad(i,j);
+    if(b.id==="road"){roads++;upkeep+=d.up;continue}
+    buildings++;upkeep+=d.up*L;
+    if(!b.active){b.eff=0;continue}
+    if(d.poll)for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){
+      const ii=i+dx,jj=j+dy;if(ii<0||jj<0||ii>=GRID||jj>=GRID)continue;
+      const dist=Math.abs(dx)+Math.abs(dy);if(dist>5)continue;
+      poll[idx(ii,jj)]+=d.poll*L*(1-dist/6);
+    }
+    if(d.radius){const r=d.radius;
+      for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){
+        const ii=i+dx,jj=j+dy;if(ii<0||jj<0||ii>=GRID||jj>=GRID)continue;
+        const dist=Math.abs(dx)+Math.abs(dy);if(dist>r)continue;
+        const w=1-dist/(r+1);
+        if(d.type==="park")coverP[idx(ii,jj)]+=w*1.5;else coverS[idx(ii,jj)]+=w;
+      }
+    }
+    if(d.power)use+=d.power*L;
+    if(d.gen)gen+=d.gen*L;
+    if(d.h>=100)tall++;
+  }
+  gen+=state.extraGen;
+  const ratio=use<=0?1:clamp(gen/use,0,1);
+  let happySum=0;
+  for(let j=0;j<GRID;j++)for(let i=0;i<GRID;i++){
+    const c=cells[idx(i,j)],b=c.b;if(!b||b.id==="road")continue;
+    const d=DEFS[b.id],L=lvlScale(b),k=idx(i,j);
+    if(!b.active){b.eff=0;continue}
+    b.eff=ratio;
+    if(d.tax)taxBase+=d.tax*L*ratio;
+    if(d.jobs)jobs+=d.jobs*L*ratio;
+    if(d.type==="res"){
+      resCap+=d.cap*L*ratio;resCount++;
+      let h=62+Math.min(22,coverP[k]*5)+Math.min(20,coverS[k]*7)-Math.min(22,poll[k]*5)-22*(1-ratio)-3*(b.l-1);
+      h=clamp(h+state.mood,5,100);happySum+=h;
+    }
+  }
+  const happy=resCount?happySum/resCount:clamp(70+state.mood-22*(1-ratio),5,100);
+  if(apply){
+    const target=resCap*(.55+happy/220);
+    state.pop+=(target-state.pop)*.42;
+    if(state.pop<0)state.pop=0;
+    state.mood*=.9; if(Math.abs(state.mood)<.05)state.mood=0;
+    state.extraGen*=.88; if(state.extraGen<1)state.extraGen=0;
+  }
+  const labor=state.pop*.52, fill=jobs>0?clamp(labor/jobs,0,1):.45;
+  const income=taxBase*(.35+.65*fill)*(.55+happy/220)+state.pop*.42*(happy/100);
+  const expense=upkeep+roads*.05;
+  const net=income-expense;
+  if(apply)state.money+=net;
+  const s={money:state.money,pop:state.pop,happy:happy,ratio:ratio,gen:gen,use:use,
+    income:income,expense:expense,net:net,roads:roads,buildings:buildings,tall:tall,
+    jobs:jobs,taxBase:taxBase,resCap:resCap,months:state.months};
+  s.rD=clamp((jobs*1.25-state.pop)/Math.max(70,state.pop*.5+70),-1,1);
+  s.cD=clamp((state.pop*.3-taxBase*.55)/Math.max(55,state.pop*.25+45),-1,1);
+  s.oD=clamp((state.pop*.2-taxBase*.3)/Math.max(55,state.pop*.2+50),-1,1);
+  state.stats=s;
+  return s;
+}
+function addLog(text,tone){
+  const y=2026+Math.floor(state.months/12), m=state.months%12+1;
+  state.log.unshift({d:y+"."+String(m).padStart(2,"0"),t:text,tone:tone||""});
+  if(state.log.length>60)state.log.length=60;
+  renderLog();
+}
+function simulate(){
+  state.months++;
+  const s=compute(true);
+  if(state.auto&&state.months%4===0){state.night=!state.night;document.body.classList.toggle("night",state.night)}
+  // 章节
+  while(state.chapters<CHAPTERS.length&&CHAPTERS[state.chapters].cond(s)){
+    const ch=CHAPTERS[state.chapters++];
+    addLog("【"+ch.t+"】"+ch.p.slice(0,26)+"…","hl");
+    toast("新章节解锁 · "+ch.t,"good");
+  }
+  // 新闻简报
+  if(!state.pending&&Math.random()<.24){
+    let pool=EVENTS.filter(e=>!state.seen[e.id]&&e.cond(s));
+    if(!pool.length&&Math.random()<.3)pool=EVENTS.filter(e=>e.cond(s)); // 后期偶尔回访旧人
+    if(pool.length){showBrief(pool[Math.floor(Math.random()*pool.length)])}
+  }
+  if(state.months%6===0){
+    if(s.ratio<.75)addLog("供电不足，部分楼宇降负荷运行","bad");
+    else if(s.happy<45)addLog("居民意见集中：满意度偏低","bad");
+    else if(s.net>0)addLog("本月财政结余 "+yen(s.net));
+  }
+  if(state.money<0&&!state.sandbox&&state.months%6===0)addLog("财政出现赤字，请控制支出","bad");
+  updateUI();
+}
+function showBrief(e){
+  state.pending=e;state.briefUntil=performance.now()+32000;
+  const el=document.getElementById("brief");
+  el.innerHTML='<div class="from">城市简报 · '+e.from+'</div><h3>'+e.title+'</h3><p>'+e.text+'</p>'+
+    e.opts.map((o,k)=>'<button class="opt" data-k="'+k+'">'+o.l+'<small>'+o.d+'</small></button>').join("")+
+    '<div class="foot">不选也没关系，办公室会按常规流程处理。</div>';
+  el.style.display="block";
+  el.querySelectorAll(".opt").forEach(b=>b.onclick=()=>chooseBrief(parseInt(b.dataset.k)));
+  toast("收到一封城市简报","good");
+}
+function chooseBrief(k){
+  const e=state.pending;if(!e)return;
+  const o=e.opts[k],ef=o.e||{};
+  if(ef.money)state.money+=ef.money;
+  if(ef.mood)state.mood+=ef.mood;
+  if(ef.pop)state.pop+=ef.pop;
+  if(ef.extraGen)state.extraGen+=ef.extraGen;
+  state.seen[e.id]=true;state.pending=null;
+  document.getElementById("brief").style.display="none";
+  addLog(e.title+" · "+o.l,"hl");
+  addLog(o.r,"");
+  toast(e.title+"："+o.l.split("，")[0],"good");
+  updateUI();
+}
+
+/* ---------- 车辆 ---------- */
+function spawnCar(){
+  if(state.cars.length>34)return;
+  for(let tries=0;tries<24;tries++){
+    const i=Math.floor(Math.random()*GRID),j=Math.floor(Math.random()*GRID),c=at(i,j);
+    if(c&&c.b&&c.b.id==="road"){
+      const d=DIRS[Math.floor(Math.random()*4)];
+      state.cars.push({i:i,j:j,dx:d[0],dy:d[1],t:Math.random()*.6,sp:.28+Math.random()*.32,
+        col:["#f4f6f8","#e9c46a","#7fb8ff","#e07a6b","#8ad6b0","#3c4a5e"][Math.floor(Math.random()*6)]});
+      return;
+    }
+  }
+}
+function stepCars(dt){
+  for(let n=state.cars.length-1;n>=0;n--){
+    const c=state.cars[n];c.t+=dt*c.sp;
+    if(c.t>=1){
+      const ni=c.i+c.dx,nj=c.j+c.dy,nc=at(ni,nj);
+      if(nc&&nc.b&&nc.b.id==="road"){
+        // 到路口后有机会转弯
+        const alt=DIRS.filter(d=>(d[0]!==-c.dx||d[1]!==-c.dy)&&(()=>{const q=at(ni+d[0],nj+d[1]);return q&&q.b&&q.b.id==="road"})());
+        const d=(Math.random()<.38&&alt.length)?alt[Math.floor(Math.random()*alt.length)]:[c.dx,c.dy];
+        c.i=ni;c.j=nj;c.dx=d[0];c.dy=d[1];c.t-=1;
+      }else{c.t=0;c.dx=-c.dx;c.dy=-c.dy}
+    }
+  }
+}
+function carScreen(c){
+  const off=(c.t-.5);
+  const p=project(c.i+c.dx*off+.12*c.dy,c.j+c.dy*off-.12*c.dx);
+  return p;
+}
+
+/* ---------- 绘制 ---------- */
+function drawTree(cx,cy,s,seed){
+  const z=state.z,hs=13*z*s, r=7*z*s;
+  if(z<.4){ctx.fillStyle=C("#4f9b57");ctx.beginPath();ctx.arc(cx,cy-hs*.5,Math.max(1.5,r*.8),0,7);ctx.fill();return}
+  poly([[cx-1.2*z*s,cy],[cx+1.2*z*s,cy],[cx+1.2*z*s,cy-hs*.5],[cx-1.2*z*s,cy-hs*.5]],C("#7a5b3d"));
+  const g=C(shade("#4f9b57",(seed%3)*.05));
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy-hs,r,0,7);ctx.fill();
+  ctx.fillStyle=C(shade("#5fb268",.08));ctx.beginPath();ctx.arc(cx-r*.35,cy-hs-r*.35,r*.62,0,7);ctx.fill();
+  ctx.fillStyle="rgba(0,0,0,.12)";ctx.beginPath();ctx.ellipse(cx+3*z,cy+1.5*z,r*.9,r*.32,0,0,7);ctx.fill();
+}
+function drawGround(i,j,c){
+  const p=project(i,j),cx=p[0],cy=p[1],z=state.z;
+  const ww=TW*.5*z,hh=TH*.5*z;
+  const base=(i+j)%2===0?"#8ec67c":"#88c076";
+  const g=C(shade(base,(hash(i,j,3)-.5)*.055));
+  poly(diamond(cx,cy,ww,hh),g,state.grid?"rgba(35,70,40,.13)":null,1);
+  if(z>.55&&hash(i,j,11)>.86){
+    ctx.fillStyle=C("#a8d68f");
+    for(let q=0;q<3;q++){
+      const ox=(hash(i,j,20+q)-.5)*ww*.9, oy=(hash(i,j,30+q)-.5)*hh*.9;
+      ctx.fillRect(cx+ox,cy+oy,1.4*z,1.4*z);
+    }
+  }
+}
+function drawRoad(i,j,cx,cy,z){
+  const ww=TW*.5*z,hh=TH*.5*z,halfW=TW*z*.155;
+  const surf=C("#59636f"),edge=C("#464f5a"),line="rgba(240,245,250,.55)";
+  if(z<.4){poly(diamond(cx,cy,ww,hh),surf);return}
+  const mids={ "1,0":[cx+ww*.5,cy+hh*.5], "-1,0":[cx-ww*.5,cy-hh*.5],
+               "0,1":[cx-ww*.5,cy+hh*.5], "0,-1":[cx+ww*.5,cy-hh*.5] };
+  let links=0;
+  for(const d of DIRS){
+    const q=at(i+d[0],j+d[1]);
+    const linked=q&&q.b&&q.b.id==="road";
+    if(!linked)continue;links++;
+    const m=mids[d[0]+","+d[1]],vx=m[0]-cx,vy=m[1]-cy,len=Math.hypot(vx,vy);
+    const nx=-vy/len*halfW,ny=vx/len*halfW;
+    poly([[cx+nx,cy+ny],[m[0]+nx,m[1]+ny],[m[0]-nx,m[1]-ny],[cx-nx,cy-ny]],surf);
+    // 路缘
+    ctx.strokeStyle=edge;ctx.lineWidth=Math.max(1,1.1*z);
+    ctx.beginPath();ctx.moveTo(cx+nx*.98,cy+ny*.98);ctx.lineTo(m[0]+nx*.98,m[1]+ny*.98);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(cx-nx*.98,cy-ny*.98);ctx.lineTo(m[0]-nx*.98,m[1]-ny*.98);ctx.stroke();
+    // 车道虚线
+    ctx.strokeStyle=line;ctx.lineWidth=Math.max(.8,1.1*z);
+    for(const seg of [[.30,.46],[.60,.78]]){
+      ctx.beginPath();
+      ctx.moveTo(cx+vx*seg[0],cy+vy*seg[0]);ctx.lineTo(cx+vx*seg[1],cy+vy*seg[1]);ctx.stroke();
+    }
+  }
+  poly(diamond(cx,cy,ww*.31,hh*.31),surf);
+  if(links===0){
+    poly(diamond(cx,cy,ww*.5,hh*.5),C("rgba(89,99,111,.55)"));
+    poly(diamond(cx,cy,ww*.31,hh*.31),surf);
+  }
+  if(state.night){
+    ctx.fillStyle="rgba(255,216,130,.10)";ctx.beginPath();ctx.arc(cx,cy,9*z,0,7);ctx.fill();
+    ctx.fillStyle=C("#ffd985");ctx.beginPath();ctx.arc(cx+ww*.2,cy-hh*.2,1.5*z,0,7);ctx.fill();
+  }
+}
+function drawWindows(cx,cy,ww,hh,H,b,d,z){
+  if(z<.42)return;
+  const rows=clamp(Math.floor(H/(11*z)),1,22), cols=clamp(Math.floor(ww/(7*z)),2,6);
+  const night=state.night;
+  const faces=[
+    {o:[cx+ww,cy-H],e:[-ww,hh]},
+    {o:[cx-ww,cy-H],e:[ww,hh]}
+  ];
+  for(let f=0;f<2;f++){
+    const F=faces[f];
+    for(let r=0;r<rows;r++)for(let q=0;q<cols;q++){
+      const lit=hash(b.s,r*31+q*7+f*101)>.42;
+      let col;
+      if(night)col=lit?"#ffd478":"#2b3d55";
+      else col=lit?"rgba(190,224,240,.85)":"rgba(58,92,116,.78)";
+      const s0=.07+q*.86/cols,s1=s0+.86/cols*.62;
+      const t0=.05+r*.9/rows,t1=t0+.9/rows*.52;
+      const P=(s,t)=>[F.o[0]+F.e[0]*s,F.o[1]+F.e[1]*s+H*t];
+      poly([P(s0,t0),P(s1,t0),P(s1,t1),P(s0,t1)],C(col));
+    }
+  }
+}
+function drawBuilding(i,j,cell){
+  const b=cell.b,d=DEFS[b.id],z=state.z,p=project(i,j),cx=p[0],cy=p[1];
+  if(b.id==="road"){drawRoad(i,j,cx,cy,z);return}
+  const ww=TW*.5*z*(d.w||.8),hh=TH*.5*z*(d.w||.8);
+  if(d.type==="park"){
+    poly(diamond(cx,cy,ww*.98,hh*.98),C("#5aa862"));
+    poly(diamond(cx,cy,ww*.6,hh*.6),C("rgba(226,214,178,.55)"));
+    drawTree(cx-ww*.35,cy-hh*.1,z*.75,b.s);
+    drawTree(cx+ww*.38,cy+hh*.25,z*.66,b.s+3);
+    drawTree(cx+ww*.05,cy-hh*.5,z*.58,b.s+7);
+    if(b.l>1)drawTree(cx-ww*.5,cy+hh*.35,z*.55,b.s+11);
+    ctx.fillStyle="rgba(255,255,255,.5)";ctx.fillRect(cx-2*z,cy+hh*.55,4*z,1.5*z);
+    return;
+  }
+  const anim=clamp((state.anim-b.t)/420,0,1);
+  const ease=1-Math.pow(1-anim,3);
+  const H=d.h*z*lvlScale(b)*ease;
+  if(H<1)return;
+  const base=d.col;
+  // 阴影
+  poly([ [cx+ww*.25+H*.16,cy+hh*.1+H*.07], [cx+ww*1.05+H*.16,cy+hh*.45+H*.07],
+         [cx+ww*.25+H*.16,cy+hh*.8+H*.07], [cx-ww*.55+H*.16,cy+hh*.45+H*.07] ],"rgba(18,38,26,.16)");
+  const T=[cx,cy-hh],R=[cx+ww,cy],B=[cx,cy+hh],L=[cx-ww,cy];
+  const up=q=>[q[0],q[1]-H];
+  // 侧面
+  poly([R,B,up(B),up(R)],C(shade(base,-.20)));
+  poly([B,L,up(L),up(B)],C(shade(base,-.37)));
+  // 窗户
+  if(d.h>=20)drawWindows(cx,cy,ww,hh,H,b,d,z);
+  // 顶面
+  poly([up(T),up(R),up(B),up(L)],C(shade(base,.24)),"rgba(255,255,255,.16)",Math.max(.6,.8*z));
+  // 屋顶细节
+  if(d.type==="power"){
+    const sw=ww*.22;
+    poly([ [cx+ww*.2,cy-H-hh*.1],[cx+ww*.2+sw,cy-H],[cx+ww*.2,cy-H+hh*.1],[cx+ww*.2-sw,cy-H] ],C(shade(base,.1)));
+    ctx.strokeStyle=C("#d7dde6");ctx.lineWidth=2*z;ctx.beginPath();
+    ctx.moveTo(cx+ww*.2,cy-H-hh*.1);ctx.lineTo(cx+ww*.2,cy-H-16*z);ctx.stroke();
+    if(anim>.9){ctx.fillStyle="rgba(230,235,240,.30)";
+      const t=(state.anim*.0006+b.s)%1;
+      ctx.beginPath();ctx.arc(cx+ww*.2+t*8*z,cy-H-18*z-t*22*z,(3+t*7)*z,0,7);ctx.fill();}
+  }
+  if(d.h>=100){
+    ctx.strokeStyle=C("#cfd9e6");ctx.lineWidth=Math.max(1,1.6*z);
+    ctx.beginPath();ctx.moveTo(cx,cy-H-hh);ctx.lineTo(cx,cy-H-20*z);ctx.stroke();
+    const blink=(Math.sin(state.anim*.004+b.s)>.2);
+    ctx.fillStyle=state.night&&blink?"#ff5d5d":C("#d85b5b");
+    ctx.beginPath();ctx.arc(cx,cy-H-21*z,2.1*z,0,7);ctx.fill();
+    // 玻璃高光
+    ctx.strokeStyle="rgba(255,255,255,.20)";ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(cx+ww*.55,cy-H+hh*.1);ctx.lineTo(cx+ww*.55,cy-hh*.1);ctx.stroke();
+  }
+  if(d.type==="service"&&b.l>=1){
+    const c=d.n==="区中心医院"?"#e05a5a":d.n==="消防站"?"#e8624a":"#4d84c8";
+    ctx.fillStyle=C("#f2f5f8");ctx.fillRect(cx-3.4*z,cy-H-3.4*z,6.8*z,6.8*z);
+    ctx.fillStyle=C(c);ctx.fillRect(cx-1*z,cy-H-2.6*z,2*z,5.2*z);ctx.fillRect(cx-2.6*z,cy-H-1*z,5.2*z,2*z);
+  }
+  if(b.l>1&&anim>.95){
+    ctx.fillStyle="rgba(255,220,130,.9)";
+    for(let q=0;q<b.l-1;q++)ctx.fillRect(cx-ww*.7+q*4*z,cy-H-6*z,2.6*z,2.6*z);
+  }
+  if(!b.active){
+    ctx.fillStyle="rgba(255,120,120,.85)";ctx.beginPath();ctx.arc(cx,cy-H-8*z,3*z,0,7);ctx.fill();
+  }
+}
+function drawCarsAt(i,j,map){
+  const arr=map.get(idx(i,j));if(!arr)return;
+  for(const c of arr){
+    const p=carScreen(c),z=state.z;
+    ctx.fillStyle="rgba(10,20,30,.25)";ctx.beginPath();ctx.ellipse(p[0]+1*z,p[1]+1.5*z,4.5*z,2*z,0,0,7);ctx.fill();
+    poly([[p[0]-3.4*z,p[1]-1.6*z],[p[0]+3.4*z,p[1]-1.6*z],[p[0]+3.4*z,p[1]+1.6*z],[p[0]-3.4*z,p[1]+1.6*z]],C(c.col));
+    ctx.fillStyle=C(shade(c.col,.35));ctx.fillRect(p[0]-1.4*z,p[1]-1.1*z,2.8*z,2.2*z);
+    if(state.night){ctx.fillStyle="rgba(255,230,150,.85)";ctx.fillRect(p[0]+2.6*z,p[1]-1*z,1.4*z,2*z);}
+  }
+}
+function drawHover(){
+  const h=state.hover;if(!h||state.panning)return;
+  const c=at(h.i,h.j);if(!c)return;
+  const p=project(h.i,h.j),cx=p[0],cy=p[1],z=state.z,ww=TW*.5*z,hh=TH*.5*z;
+  const t=state.tool,d=DEFS[t];
+  let ok=true;
+  if(t==="bulldoze")ok=!!(c.b||c.tree);
+  else if(t==="inspect")ok=!!c.b;
+  else ok=!c.b&&(state.sandbox||state.money>=d.c);
+  const col=ok?"rgba(97,216,164,.30)":"rgba(255,110,110,.28)";
+  const edge=ok?"rgba(97,216,164,.95)":"rgba(255,110,110,.95)";
+  poly(diamond(cx,cy,ww,hh),col,edge,Math.max(1.2,1.8*z));
+  if(!ok||t==="bulldoze"||t==="inspect")return;
+  const H=(d.h||0)*z;
+  if(H>2){
+    const w2=ww*(d.w||.8),h2=hh*(d.w||.8);
+    const T=[cx,cy-h2-H],R=[cx+w2,cy-H],B=[cx,cy+h2-H],L=[cx-w2,cy-H];
+    const T2=[cx,cy-h2],R2=[cx+w2,cy],B2=[cx,cy+h2],L2=[cx-w2,cy];
+    ctx.strokeStyle=edge;ctx.lineWidth=1.2*z;ctx.setLineDash([4*z,3*z]);
+    poly([T,R,B,L],null,edge,1.2*z);
+    [[T,T2],[R,R2],[B,B2],[L,L2]].forEach(seg=>{ctx.beginPath();ctx.moveTo(seg[0][0],seg[0][1]);ctx.lineTo(seg[1][0],seg[1][1]);ctx.stroke()});
+    ctx.setLineDash([]);
+  }
+}
+function drawBase(){
+  const A=project(-.5,-.5),B=project(GRID-.5,-.5),Cp=project(GRID-.5,GRID-.5),D=project(-.5,GRID-.5);
+  const dy=16*state.z;
+  const low=q=>[q[0],q[1]+dy];
+  poly([low(A),low(B),low(Cp),low(D)],C("#40603c"));
+  poly([D,Cp,low(Cp),low(D)],C("#4a6b43"));
+  poly([Cp,B,low(B),low(Cp)],C("#38543a"));
+  poly([A,B,Cp,D],C("#7ab069"));
+}
+function render(){
+  setDim(state.night ? .46 : 1);
+  ctx.clearRect(0,0,W,H);
+  drawBase();
+  const r=viewRange();
+  const carMap=new Map();
+  for(const c of state.cars){const k=idx(c.i,c.j);if(!carMap.has(k))carMap.set(k,[]);carMap.get(k).push(c)}
+  for(let sum=r.i0+r.j0;sum<=r.i1+r.j1;sum++){
+    for(let i=Math.max(r.i0,sum-r.j1);i<=Math.min(r.i1,sum-r.j0);i++){
+      const j=sum-i;if(j<r.j0||j>r.j1)continue;
+      const c=cells[idx(i,j)],p=project(i,j);
+      if(p[0]<-90||p[0]>W+90||p[1]<-300*state.z||p[1]>H+120)continue;
+      drawGround(i,j,c);
+      if(c.b)drawBuilding(i,j,c);
+      else if(c.tree)drawTree(p[0],p[1],state.z,Math.floor(hash(i,j,5)*1000)+(i*7+j));
+      drawCarsAt(i,j,carMap);
+    }
+  }
+  drawHover();
+}
+
+/* ---------- UI ---------- */
+function toast(text,tone){
+  const el=document.createElement("div");el.className="toast "+(tone||"");el.textContent=text;
+  document.getElementById("toasts").appendChild(el);
+  setTimeout(()=>{el.style.opacity="0";el.style.transition="opacity .3s";setTimeout(()=>el.remove(),320)},2200);
+}
+function renderLog(){
+  document.getElementById("log").innerHTML=state.log.slice(0,9).map(e=>
+    '<div><span>'+e.d+'</span><span style="color:'+(e.tone==="bad"?"#ff9b9b":e.tone==="hl"?"#ffd07a":"inherit")+'">'+e.t+'</span></div>').join("")||'<div style="color:#6f829d">暂无动态</div>';
+}
+function demandRow(name,v,col){
+  const pct=Math.round((v+1)*50);
+  return '<div class="dm"><span>'+name+'</span><span>'+(v>.25?"需求旺盛":v<-.25?"趋于饱和":"平稳")+'</span></div>'+
+    '<div class="bar"><i style="width:'+pct+'%;background:'+col+'"></i></div>';
+}
+function updateUI(){
+  const s=state.stats,y=2026+Math.floor(state.months/12),m=state.months%12+1;
+  const moneyEl=document.getElementById("sMoney");
+  moneyEl.textContent=(state.sandbox?"∞ ":"")+yen(state.money);
+  moneyEl.className=state.sandbox?"good":state.money<0?"bad":"";
+  document.getElementById("sPop").textContent=fmt(state.pop)+" 人";
+  document.getElementById("sDate").textContent=y+"年"+m+"月";
+  const hEl=document.getElementById("sHappy");hEl.textContent=Math.round(s.happy)+"%";
+  hEl.className=s.happy<45?"bad":s.happy>75?"good":"warn";
+  const pEl=document.getElementById("sPower");pEl.textContent=Math.round(s.use)+" / "+Math.round(s.gen);
+  pEl.className=s.ratio<.8?"bad":"good";
+  document.getElementById("iIn").textContent="+"+yen(s.income);
+  document.getElementById("iOut").textContent="-"+yen(s.expense);
+  const net=document.getElementById("iNet");net.textContent=yen(s.net);net.style.color=s.net>=0?"var(--accent)":"var(--red)";
+  document.getElementById("iBld").textContent=s.buildings+" / "+s.roads;
+  document.getElementById("iJob").textContent=fmt(s.jobs);
+  document.getElementById("iElec").textContent=Math.round(s.ratio*100)+"%";
+  document.getElementById("demands").innerHTML=
+    demandRow("住宅",s.rD,"#7ed6a8")+demandRow("商业",s.cD,"#7fb8ff")+demandRow("办公",s.oD,"#e0b978");
+  const sp=document.getElementById("btnSpeed");
+  sp.textContent=state.speed===0?"已暂停":state.speed+"×";sp.classList.toggle("on",state.speed>1);
+  document.getElementById("btnNight").textContent=state.night?"白天":"夜晚";
+  document.getElementById("btnNight").classList.toggle("on",state.night);
+}
+function showCard(i,j){
+  const c=at(i,j);if(!c||!c.b){hideCard();return}
+  const b=c.b,d=DEFS[b.id],el=document.getElementById("card"),p=project(i,j);
+  state.selected={i:i,j:j};
+  const rows=[
+    ["类型",d.g],["等级","Lv."+b.l+(b.id!=="road"&&b.l<3?" / 3":"")],
+    ["状态",b.active?(b.eff<.99?"电力不足":"运转正常"):"未接入马路"],
+    ["造价",yen(d.c)],["维护",yen(d.up*lvlScale(b))+" / 月"]
+  ];
+  if(d.cap)rows.push(["居住容量",fmt(d.cap*lvlScale(b))+" 人"]);
+  if(d.tax)rows.push(["税收",yen(d.tax*lvlScale(b))+" / 月"]);
+  if(d.jobs)rows.push(["岗位",fmt(d.jobs*lvlScale(b))]);
+  if(d.gen)rows.push(["发电",fmt(d.gen*lvlScale(b))]);
+  if(d.power)rows.push(["用电",fmt(d.power*lvlScale(b))]);
+  el.innerHTML='<button class="close">×</button><div class="tag">建筑档案 · '+(i+1)+"-"+(j+1)+'</div><h3>'+d.n+'</h3>'+
+    '<p>'+d.lore+'</p>'+rows.map(r=>'<div class="row"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>').join("")+
+    '<div class="btns">'+(b.id!=="road"&&b.l<3?'<button id="cUp">升级 '+yen(upCost(b))+'</button>':"")+
+    '<button id="cDel">拆除 +'+yen(Math.round(d.c*.3*lvlScale(b)))+'</button></div>';
+  el.style.display="block";
+  el.style.left=clamp(p[0]+34,8,W-266)+"px";
+  el.style.top=clamp(p[1]-150,76,H-260)+"px";
+  el.querySelector(".close").onclick=hideCard;
+  const up=el.querySelector("#cUp");if(up)up.onclick=()=>upgrade(i,j);
+  el.querySelector("#cDel").onclick=()=>{const old=state.tool;state.tool="bulldoze";place(i,j);state.tool=old;hideCard()};
+}
+function hideCard(){document.getElementById("card").style.display="none";state.selected=null}
+function iconSVG(id){
+  const d=DEFS[id],c=d.col;
+  if(id==="road")return '<svg viewBox="0 0 32 32"><path d="M2 22 L16 12 L30 22 L16 32 Z" fill="#59636f"/><path d="M2 22 L16 12 L30 22" fill="none" stroke="#8d99a8" stroke-width="1.5"/><path d="M9 22 L17 16 M19 27 L27 21" stroke="#f0f4f8" stroke-width="1.6" stroke-dasharray="3 2"/></svg>';
+  if(id==="bulldoze")return '<svg viewBox="0 0 32 32"><rect x="5" y="14" width="22" height="12" rx="2" fill="#7b8796"/><path d="M9 14 L13 7 L21 7 L17 14" fill="#e06b6b"/><path d="M6 27 L26 27" stroke="#e06b6b" stroke-width="2"/><circle cx="11" cy="27" r="2.4" fill="#cfd8e3"/><circle cx="22" cy="27" r="2.4" fill="#cfd8e3"/></svg>';
+  if(id==="inspect")return '<svg viewBox="0 0 32 32"><circle cx="14" cy="14" r="8" fill="none" stroke="#7fb8ff" stroke-width="2.6"/><path d="M20 20 L27 28" stroke="#7fb8ff" stroke-width="3.4" stroke-linecap="round"/><circle cx="12" cy="12" r="2" fill="#7fb8ff" opacity=".6"/></svg>';
+  if(id==="park")return '<svg viewBox="0 0 32 32"><rect x="2" y="22" width="28" height="7" rx="2" fill="#4f9b57"/><rect x="15" y="16" width="3" height="9" fill="#7a5b3d"/><circle cx="16.5" cy="12" r="8" fill="#5fb268"/><circle cx="11" cy="10" r="4.5" fill="#74c47d" opacity=".8"/></svg>';
+  if(id==="plant")return '<svg viewBox="0 0 32 32"><rect x="4" y="16" width="24" height="12" rx="1.5" fill="#8e9bb0"/><rect x="9" y="6" width="5" height="12" fill="#b3becb"/><rect x="17" y="9" width="4" height="9" fill="#a4b0c0"/><circle cx="11.5" cy="4" r="2.6" fill="#dce4ec" opacity=".7"/><rect x="6" y="20" width="4" height="4" fill="#5b6b82"/><rect x="13" y="20" width="4" height="4" fill="#5b6b82"/></svg>';
+  const h=d.h>=200?16:d.h>=120?14:d.h>=80?12:d.h>=50?10:8;
+  const top=shade(c,.24),left=shade(c,-.36),right=shade(c,-.18);
+  return '<svg viewBox="0 0 32 32">'+
+    '<path d="M6 '+(25-h)+' L16 '+(30-h)+' L16 30 L6 25 Z" fill="'+left+'"/>'+
+    '<path d="M16 '+(30-h)+' L26 '+(25-h)+' L26 25 L16 30 Z" fill="'+right+'"/>'+
+    '<path d="M16 '+(20-h)+' L26 '+(25-h)+' L16 '+(30-h)+' L6 '+(25-h)+' Z" fill="'+top+'"/>'+
+    '<path d="M9 '+(24-h*.4)+' l3 1.6 M18 '+(27-h*.3)+' l3 -1.6" stroke="#eaf4ff" stroke-width="1.4" opacity=".8"/>'+
+    (h>=14?'<path d="M16 '+(20-h)+' L16 '+(15-h)+'" stroke="#cfd9e6" stroke-width="1.3"/>':'')+'</svg>';
+}
+function buildToolbar(){
+  let html="";
+  GROUPS.forEach(g=>{
+    html+='<div class="ph" style="grid-column:1/-1;margin:6px 0 0">'+g[0]+'</div>';
+    g[1].forEach((id,n)=>{
+      const d=DEFS[id],k=FLAT.indexOf(id)+1;
+      html+='<button class="tool" data-id="'+id+'" title="'+d.lore+'">'+
+        (k<=9?'<span class="kbd">'+k+'</span>':"")+'<span class="ic">'+iconSVG(id)+'</span>'+
+        '<span class="tn">'+d.n+'</span><span class="tc">'+(d.c?yen(d.c):(id==="bulldoze"?"返还 30%":"查看档案"))+'</span></button>';
+    });
+  });
+  const list=document.getElementById("toolList");list.innerHTML=html;
+  list.querySelectorAll(".tool").forEach(b=>b.onclick=()=>setTool(b.dataset.id));
+}
+function openModal(kind){
+  const el=document.getElementById("modal"),box=document.getElementById("modalBox");
+  if(kind==="help"){
+    box.innerHTML='<div class="sub">LANWAN SOUTH BANK · 2026</div><h1>自由造城</h1>'+
+      '<p>十二年前围海造出的南岸地一直空着。旧港的吊机还在，仓库拆了一半，野草长到齐膝。今年一月，市规划局把这片地交到你手上。</p>'+
+      '<div class="quote">批复只有一句话：<br>「先修路，剩下的你自己定。」<br>—— 岚湾市规划局 · 林工转发</div>'+
+      '<p>没有关卡、没有倒计时、没有必须完成的任务。你可以只修一条路，也可以把天际线一路推到江边。城市会自己长出人口、财政和一堆需要你签字的小事。</p>'+
+      '<h2>怎么玩</h2><ul>'+
+      '<li><span class="hl">左键点击或按住拖拽</span>：连续铺路 / 连排盖楼 / 批量拆除</li>'+
+      '<li><span class="hl">右键或中键拖动</span> 平移视角，<span class="hl">滚轮</span> 缩放</li>'+
+      '<li>建筑必须<span class="hl">紧挨马路</span>才会运转；用电建筑需要<span class="hl">清洁能源站</span>供电</li>'+
+      '<li><span class="hl">查询</span>工具点建筑：看档案故事、升级到 Lv.3（越高楼越高）、拆除</li>'+
+      '<li>快捷键：<b>1-9</b> 选工具 · <b>R</b> 马路 · <b>X</b> 拆除 · <b>I</b> 查询 · <b>空格</b> 暂停 · <b>N</b> 昼夜 · <b>F</b> 全览</li></ul>'+
+      '<h2>关于故事</h2><p>每栋楼都有自己的来历。月份推进时会收到居民、施工队、报社发来的城市简报，你的每个选择都会写进「城市纪事」。不理它也没关系——这座城照样会自己往前走。</p>'+
+      '<div class="grid"><button class="prim" id="mStart">保留示范街区，开始建造</button><button id="mEmpty">从一片空地开始</button></div>';
+    document.getElementById("mStart").onclick=closeModal;
+    document.getElementById("mEmpty").onclick=()=>{clearMap(false);closeModal();toast("一片空地交给你了","good")};
+  }else{
+    box.innerHTML='<div class="sub">CHRONICLE · 城市纪事</div><h1 style="font-size:22px">岚湾南岸 · 编年</h1>'+
+      '<p>2026 年 1 月至今，'+state.months+' 个月。下面是这片地上发生过的事。</p>'+
+      '<h2>章节</h2>'+CHAPTERS.map((c,k)=>'<div class="chap '+(k>=state.chapters?"locked":"")+'"><b>'+c.t+'</b>'+
+        (k<state.chapters?'<p>'+c.p+'</p>':'<p>尚未解锁 · '+(k===state.chapters?hintFor(k):"继续发展这座城")+'</p>')+'</div>').join("")+
+      '<h2>简报与回执</h2>'+(state.log.length?state.log.slice(0,24).map(e=>'<div class="chap"><b>'+e.d+'</b><p>'+e.t+'</p></div>').join(""):'<p>还没有收到简报。</p>')+
+      '<div class="grid" style="grid-template-columns:1fr"><button class="prim" id="mClose">回到城市</button></div>';
+    document.getElementById("mClose").onclick=closeModal;
+  }
+  el.classList.remove("hidden");
+}
+function hintFor(k){
+  return ["先铺下第一条马路","把路连成网（14 段以上）","让常住人口超过 180","建起 22 栋建筑","盖一栋百米高楼","让人口达到 1400"][k]||"继续发展";
+}
+function closeModal(){document.getElementById("modal").classList.add("hidden");state.showHelp=false}
+function clearMap(confirmIt){
+  if(confirmIt&&!confirm("确定清空整座城市吗？此操作不可撤销（建议先保存进度）。"))return;
+  initCells();state.money=60000;state.pop=0;state.months=0;state.mood=0;state.extraGen=0;
+  state.chapters=0;state.seen={};state.pending=null;state.log=[];state.cars=[];
+  document.getElementById("brief").style.display="none";
+  compute();renderLog();updateUI();hideCard();
+}
+function demoCity(){
+  clearMap(false);
+  const cx=GRID/2,cy=GRID/2;
+  const put=(i,j,id,l)=>{const c=at(i,j);if(c){c.tree=false;c.b={id:id,l:l||1,s:Math.floor(Math.random()*1e6),t:state.anim-1000,active:true,eff:1}}};
+  // 间距 3 的完整路网：街区内每一格都紧邻马路
+  const lines=[-3,0,3];
+  for(let d=-6;d<=6;d++)for(const o of lines){put(cx+d,cy+o,"road");put(cx+o,cy+d,"road")}
+  put(cx-2,cy-2,"house");   put(cx-1,cy-2,"apart");   put(cx+1,cy-2,"shop");    put(cx+2,cy-2,"office");
+  put(cx-2,cy-1,"park");    put(cx-1,cy-1,"apart");   put(cx+1,cy-1,"mall");    put(cx+2,cy-1,"house");
+  put(cx-2,cy+1,"rtower");  put(cx-1,cy+1,"house");   put(cx+1,cy+1,"school");  put(cx+2,cy+1,"hq",2);
+  put(cx-2,cy+2,"fire");    put(cx-1,cy+2,"house");   put(cx+1,cy+2,"shop");    put(cx+2,cy+2,"park");
+  put(cx-5,cy-2,"house");   put(cx-5,cy+2,"hospital");put(cx+5,cy-2,"plant");   put(cx+5,cy+2,"apart");
+  put(cx-2,cy-5,"house");   put(cx+2,cy-5,"factory"); put(cx-2,cy+5,"apart");   put(cx+2,cy+5,"house");
+  state.pop=210;state.money=60000;state.months=2;state.chapters=3;
+  compute();addLog("示范街区已交付：路与灯都通了。剩下的，交给你。","hl");updateUI();
+  toast("示范街区已生成","good");
+}
+function save(silent){
+  try{
+    const data={v:1,g:GRID,money:state.money,pop:state.pop,months:state.months,sandbox:state.sandbox,
+      night:state.night,auto:state.auto,grid:state.grid,z:state.z,ox:state.ox,oy:state.oy,
+      mood:state.mood,extraGen:state.extraGen,chapters:state.chapters,seen:state.seen,log:state.log.slice(0,30),
+      cells:cells.map(c=>c.b?[c.b.id,c.b.l,c.b.s]:(c.tree?1:0))};
+    localStorage.setItem(SAVE_KEY,JSON.stringify(data));
+    if(!silent)toast("进度已保存到本机","good");
+  }catch(e){if(!silent)toast("保存失败："+e.message,"bad")}
+}
+function load(){
+  try{
+    const raw=localStorage.getItem(SAVE_KEY);if(!raw){toast("还没有存档","bad");return}
+    const d=JSON.parse(raw);if(d.g!==GRID||!Array.isArray(d.cells)){toast("存档版本不兼容","bad");return}
+    initCells();
+    for(let k=0;k<N;k++)cells[k].tree=false;
+    for(let k=0;k<N;k++){
+      const v=d.cells[k];if(!v)continue;
+      if(v===1){cells[k].tree=true;continue}
+      cells[k].tree=false;
+      cells[k].b={id:v[0],l:v[1]||1,s:v[2]||1,t:state.anim-1000,active:false,eff:1};
+    }
+    state.money=d.money??60000;state.pop=d.pop??0;state.months=d.months??0;
+    state.sandbox=d.sandbox!==false;state.night=!!d.night;state.auto=!!d.auto;state.grid=d.grid!==false;
+    state.mood=d.mood||0;state.extraGen=d.extraGen||0;state.chapters=d.chapters||0;
+    state.seen=d.seen||{};state.log=d.log||[];state.cars=[];state.pending=null;
+    state.z=d.z||.9;state.ox=d.ox??W/2;state.oy=d.oy??(H/2-GRID*8);
+    document.body.classList.toggle("night",state.night);
+    document.getElementById("cbSandbox").checked=state.sandbox;
+    document.getElementById("cbAuto").checked=state.auto;
+    document.getElementById("cbGrid").checked=state.grid;
+    compute();renderLog();updateUI();hideCard();
+    toast("进度已读取","good");
+  }catch(e){toast("读取失败："+e.message,"bad")}
+}
+
+/* ---------- 输入 ---------- */
+function bind(){
+  const tip=document.getElementById("tip");
+  let down=null,touchMoved=false;
+  const local=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+  cv.addEventListener("contextmenu",e=>e.preventDefault());
+  cv.addEventListener("pointerdown",e=>{
+    const p=local(e);down={x:p[0],y:p[1],btn:e.button,type:e.pointerType,moved:false};
+    touchMoved=false;
+    cv.setPointerCapture(e.pointerId);
+    if(e.button===2||e.button===1||e.shiftKey||(e.pointerType==="touch"&&false)){
+      state.panning=true;cv.style.cursor="grabbing";return;
+    }
+    if(e.pointerType==="touch")return; // 触屏：先判断是拖动还是点击
+    state.painting=true;state.lastCell="";
+    const g=pick(p[0],p[1]);if(g){state.lastCell=g.i+","+g.j;place(g.i,g.j)}
+  });
+  cv.addEventListener("pointermove",e=>{
+    const p=local(e),g=pick(p[0],p[1]);
+    state.hover=g;
+    if(down){
+      const dx=p[0]-down.x,dy=p[1]-down.y;
+      if(Math.abs(dx)+Math.abs(dy)>4)down.moved=true;
+      if(state.panning){state.ox+=p[0]-(down.x+(down.lastDx||0));state.oy+=p[1]-(down.y+(down.lastDy||0));
+        down.lastDx=p[0]-down.x;down.lastDy=p[1]-down.y;}
+      else if(down.type==="touch"&&down.moved){state.panning=true;cv.style.cursor="grabbing";}
+      else if(state.painting&&g){
+        const key=g.i+","+g.j;
+        if(key!==state.lastCell){state.lastCell=key;place(g.i,g.j)}
+      }
+    }
+    if(g&&!state.panning&&!state.selected){
+      const c=at(g.i,g.j),d=DEFS[state.tool];
+      let txt="<b>"+(g.i+1)+" , "+(g.j+1)+"</b> · "+d.n+(d.c?" <b>"+yen(d.c)+"</b>":"");
+      if(c&&c.b){const bd=DEFS[c.b.id];txt+="<br>"+bd.n+" Lv."+c.b.l+(c.b.active?"":"（未接入马路）")}
+      else if(c&&c.tree)txt+="<br>一棵自生的树，建造时会自动清走";
+      tip.innerHTML=txt;tip.style.display="block";
+      tip.style.left=clamp(p[0]+16,8,W-230)+"px";tip.style.top=clamp(p[1]+18,8,H-90)+"px";
+    }else tip.style.display="none";
+  });
+  const end=e=>{
+    const p=local(e);
+    if(down&&down.type==="touch"&&!state.panning&&!down.moved){const g=pick(p[0],p[1]);if(g)place(g.i,g.j)}
+    down=null;state.painting=false;state.panning=false;cv.style.cursor="crosshair";
+  };
+  cv.addEventListener("pointerup",end);
+  cv.addEventListener("pointercancel",end);
+  cv.addEventListener("pointerleave",()=>{state.hover=null;tip.style.display="none"});
+  cv.addEventListener("wheel",e=>{
+    e.preventDefault();
+    const p=local(e),w=screenToWorld(p[0],p[1]);
+    const nz=clamp(state.z*(e.deltaY<0?1.12:1/1.12),.22,2.6);
+    state.z=nz;
+    state.ox=p[0]-(w.x-w.y)*TW*.5*nz;
+    state.oy=p[1]-(w.x+w.y)*TH*.5*nz;
+  },{passive:false});
+  window.addEventListener("keydown",e=>{
+    if(e.target.tagName==="INPUT")return;
+    const k=e.key.toLowerCase();
+    if(k===" "){e.preventDefault();state.speed=state.speed===0?1:0;updateUI();return}
+    if(k==="escape"){closeModal();hideCard();return}
+    if(k==="r"){setTool("road");return}
+    if(k==="x"){setTool("bulldoze");return}
+    if(k==="i"||k==="q"){setTool("inspect");return}
+    if(k==="n"){toggleNight();return}
+    if(k==="f"){resetView(true);return}
+    if(k==="+"||k==="="){state.z=clamp(state.z*1.15,.22,2.6);return}
+    if(k==="-"){state.z=clamp(state.z/1.15,.22,2.6);return}
+    if(k==="s"&&(e.ctrlKey||e.metaKey)){e.preventDefault();save();return}
+    if(/^[1-9]$/.test(k)){const id=FLAT[parseInt(k)-1];if(id)setTool(id)}
+  });
+  document.getElementById("btnSpeed").onclick=()=>{state.speed=state.speed===0?1:state.speed===1?2:state.speed===2?4:1;updateUI()};
+  document.getElementById("btnNight").onclick=toggleNight;
+  document.getElementById("btnView").onclick=()=>resetView(true);
+  document.getElementById("btnStory").onclick=()=>openModal("story");
+  document.getElementById("btnHelp").onclick=()=>openModal("help");
+  document.getElementById("cbSandbox").onchange=e=>{state.sandbox=e.target.checked;updateUI();toast(state.sandbox?"自由沙盒：资金不再限制建造":"挑战模式：开始精打细算","good")};
+  document.getElementById("cbAuto").onchange=e=>{state.auto=e.target.checked};
+  document.getElementById("cbGrid").onchange=e=>{state.grid=e.target.checked};
+  document.getElementById("btnSave").onclick=save;
+  document.getElementById("btnLoad").onclick=load;
+  document.getElementById("btnDemo").onclick=()=>{if(confirm("用示范街区覆盖当前城市？"))demoCity()};
+  document.getElementById("btnClear").onclick=()=>clearMap(true);
+  window.addEventListener("resize",resize);
+  setInterval(()=>{if(state.speed>0)save(true)},45000);
+}
+function toggleNight(){state.night=!state.night;document.body.classList.toggle("night",state.night);updateUI()}
+
+/* ---------- 主循环 ---------- */
+let last=performance.now();
+function loop(t){
+  const dt=Math.min(.06,(t-last)/1000);last=t;state.anim=t;
+  if(state.speed>0){
+    const interval=1150/state.speed;
+    if(t-state.lastSim>interval){state.lastSim=t;simulate()}
+    if(t-state.lastCar>230){state.lastCar=t;if(Math.random()<.75)spawnCar()}
+    stepCars(dt*state.speed);
+  }
+  if(state.pending&&t>state.briefUntil)chooseBrief(1);
+  if(t-state.lastUi>420){state.lastUi=t;renderLog()}
+  render();
+  requestAnimationFrame(loop);
+}
+
+/* ---------- 启动 ---------- */
+resize();
+initCells();
+buildToolbar();
+setTool("road");
+resetView(false);
+demoCity();
+compute();
+updateUI();
+bind();
+let seen=false;
+try{seen=!!localStorage.getItem(SAVE_KEY+"_seen")}catch(e){}
+if(!seen){
+  openModal("help");
+  try{localStorage.setItem(SAVE_KEY+"_seen","1")}catch(e){}
+}else toast("欢迎回到岚湾南岸 · 按 ? 查看操作","good");
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
