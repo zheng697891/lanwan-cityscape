@@ -7,6 +7,8 @@
 
 同一个游戏提供两种实现：**单文件网页版**（双击即玩）与**纯 C / Win32 GDI 原生版**（不依赖任何第三方图形库）。两者的玩法、数值和故事内容一致。
 
+> **在线试玩（不用下载）：https://zheng697891.github.io/lanwan-cityscape/**
+
 ---
 
 ## 目录
@@ -97,11 +99,22 @@
 
 ## 快速开始
 
-### 网页版（零编译，推荐先玩这个）
+### 在线试玩（不用下载，推荐）
+
+**https://zheng697891.github.io/lanwan-cityscape/**
+
+仓库已开启 GitHub Pages，打开上面的地址会看到带游戏介绍的入口页，点「立即开始游戏」即可在浏览器里直接玩。
+想跳过介绍页，直接访问：https://zheng697891.github.io/lanwan-cityscape/cityscape.html
+
+> 注意：在 GitHub 仓库页面里直接点 `cityscape.html` 只会看到源码，GitHub 不渲染 HTML；请走上面的 Pages 地址。
+
+### 网页版（下载到本地，零编译）
 
 直接双击 `cityscape.html`，用任意现代浏览器打开即可，**完全离线**，不需要服务器、不需要安装依赖。
 
 ### C 语言原生版
+
+不想编译的话，可以到 [Releases 页面](https://github.com/zheng697891/lanwan-cityscape/releases/latest) 下载现成的 `cityscape.exe`，双击即可运行（Windows）。
 
 源码是标准 C，只调用 Windows API，用 MSVC 或 MinGW-w64 都能编译。
 
@@ -129,11 +142,14 @@ gcc -O2 -std=c99 cityscape.c -o cityscape.exe -mwindows -lgdi32 -luser32
 
 ```
 .
-├── README.md          # 本介绍文档
-├── cityscape.html     # 网页版：单文件、Canvas 2D、双击即玩
+├── index.html         # GitHub Pages 入口页：游戏介绍 + 「开始游戏」按钮
+├── README.md          # 完整介绍文档（世界观 / 玩法 / 操作 / 编译 / 技术）
+├── cityscape.html     # 网页版：单文件、Canvas 2D、双击即玩，也是在线试玩的游戏页
 ├── cityscape.c        # C 版：纯 C + Win32 GDI 全部源码（约 1340 行）
 └── .gitignore         # 忽略编译产物与运行时存档
 ```
+
+`index.html` 由 GitHub Pages 从 `main` 分支根目录部署，所以仓库自带一个长期有效的在线试玩地址。
 
 ---
 

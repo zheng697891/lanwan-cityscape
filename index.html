@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>自由造城 · 岚湾南岸 | 在线试玩</title>
+<meta name="description" content="2026 年岚湾市南岸旧港区，一个没有关卡的等距 2.5D 自由沙盒造城游戏。铺马路、盖高楼，在线直接开玩。">
+<style>
+  :root{
+    --bg:#0b1220;--card:#131e32;--card2:#182740;--line:#2b3c58;
+    --txt:#e8f0fa;--sub:#9db2cd;--mint:#61d8a4;--gold:#ffcc73;--blue:#7fb8ff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 50% -120px,#1b3350 0%,var(--bg) 62%) fixed,var(--bg);
+    color:var(--txt);font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+    line-height:1.75;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:960px;margin:0 auto;padding:0 22px 70px}
+  header{display:flex;align-items:center;justify-content:space-between;padding:20px 0;gap:16px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.5px}
+  .logo{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#61d8a4,#3f9ad0);
+    display:grid;place-items:center;color:#08243a;font-weight:800;font-size:14px}
+  .gh{border:1px solid var(--line);padding:8px 14px;border-radius:9px;font-size:13px;color:var(--sub);
+    transition:.2s}
+  .gh:hover{color:var(--txt);border-color:var(--mint)}
+  .hero{text-align:center;padding:56px 0 42px;border-bottom:1px solid var(--line)}
+  .eyebrow{color:var(--mint);font-size:13px;letter-spacing:3px;margin-bottom:16px}
+  h1{font-size:clamp(34px,6vw,58px);line-height:1.25;margin:0 0 18px;letter-spacing:2px}
+  .quote{font-size:17px;color:var(--gold);margin:0 0 12px}
+  .lead{color:var(--sub);max-width:640px;margin:0 auto 34px;font-size:15px}
+  .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-block;padding:14px 30px;border-radius:11px;font-weight:700;font-size:15px;transition:.2s;
+    border:1px solid transparent}
+  .btn.primary{background:linear-gradient(135deg,#61d8a4,#43b48c);color:#062a20;box-shadow:0 10px 30px rgba(97,216,164,.22)}
+  .btn.primary:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(97,216,164,.35)}
+  .btn.ghost{border-color:var(--line);color:var(--txt);background:rgba(255,255,255,.03)}
+  .btn.ghost:hover{border-color:var(--blue);transform:translateY(-2px)}
+  .note{margin-top:16px;font-size:12.5px;color:#7f96b4}
+  h2{font-size:22px;margin:0 0 18px;letter-spacing:1px}
+  h2::before{content:"";display:inline-block;width:4px;height:19px;background:var(--mint);
+    border-radius:2px;margin-right:11px;vertical-align:-3px}
+  section{padding:42px 0;border-bottom:1px solid var(--line)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .card h3{margin:0 0 8px;font-size:16px;color:var(--txt)}
+  .card p{margin:0;color:var(--sub);font-size:14px}
+  .tag{display:inline-block;font-size:11px;color:var(--mint);border:1px solid rgba(97,216,164,.35);
+    border-radius:20px;padding:2px 10px;margin-bottom:12px}
+  .story{background:linear-gradient(135deg,var(--card2),var(--card));border-left:3px solid var(--gold)}
+  .story p{color:#c8d8ec}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line)}
+  th{color:var(--mint);font-weight:600;font-size:13px}
+  td{color:var(--sub)}
+  td:first-child{color:var(--txt)}
+  .kbd{display:inline-block;background:#20304a;border:1px solid var(--line);border-radius:5px;
+    padding:1px 8px;margin:2px 3px 2px 0;font-size:12px;color:#dce8f7;font-family:ui-monospace,Consolas,monospace}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;counter-reset:s}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;position:relative}
+  .step::before{counter-increment:s;content:counter(s);position:absolute;right:18px;top:14px;
+    font-size:26px;font-weight:800;color:#2b4664}
+  .step h3{margin:0 0 8px;font-size:15px}
+  .step p{margin:0;color:var(--sub);font-size:13.5px}
+  footer{padding:32px 0 0;color:#7f96b4;font-size:13px;text-align:center}
+  footer a{color:var(--blue)}
+  code{background:#1d2c45;border-radius:4px;padding:2px 6px;font-size:12.5px;color:#bcd6f5}
+  @media(max-width:600px){.hero{padding:36px 0 30px}section{padding:30px 0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="brand"><div class="logo">CS</div><span>自由造城 · 岚湾南岸</span></div>
+  <a class="gh" href="https://github.com/zheng697891/lanwan-cityscape" target="_blank" rel="noopener">GitHub 源码 ↗</a>
+</header>
+
+<div class="hero">
+  <div class="eyebrow">LANWAN SOUTH BANK · 2026</div>
+  <h1>这片地，交给你了</h1>
+  <p class="quote">「先修路，剩下的你自己定。」</p>
+  <p class="lead">十二年前围海造出的南岸旧港区，只有野草、半拆的仓库和还在的吊机。
+    没有关卡、没有倒计时、没有必须完成的指标——铺第一条路，然后看城市自己长出人口、财政，
+    和一堆需要你签字的小事。</p>
+  <div class="btns">
+    <a class="btn primary" href="./cityscape.html">▶ 立即开始游戏（网页版）</a>
+    <a class="btn ghost" href="https://github.com/zheng697891/lanwan-cityscape/releases/latest" target="_blank" rel="noopener">下载 C 版 exe</a>
+  </div>
+  <p class="note">网页版在浏览器里直接运行，无需安装、无需登录，完全离线；支持鼠标拖拽连续铺路。</p>
+</div>
+
+<section>
+  <h2>这是个什么游戏</h2>
+  <div class="grid">
+    <div class="card"><span class="tag">自由沙盒</span><h3>48 × 48 的浮空地块</h3>
+      <p>等距 2.5D 视角。可以从一片空地开始，也可以一键生成示范街区。想怎么摆就怎么摆，没有输赢。</p></div>
+    <div class="card"><span class="tag">铺路造楼</span><h3>路通了，楼才活</h3>
+      <p>左键点击或按住拖拽连续铺路、连排盖楼。马路自动连成路口和车道线；没接上马路的楼会亮红点。</p></div>
+    <div class="card"><span class="tag">高楼与车流</span><h3>看得见的高度</h3>
+      <p>立方体高楼有窗户、阴影、天线和夜间灯光。查询卡片可升级到 Lv.3，楼层会肉眼可见地拔高；路上有小车在跑。</p></div>
+    <div class="card"><span class="tag">城市模拟</span><h3>一座会自己运转的城</h3>
+      <p>人口、财政、满意度、电力、住宅/商业/办公需求逐月结算。清洁能源站供电不足时，全城降负荷。</p></div>
+    <div class="card"><span class="tag">建筑档案</span><h3>每栋楼都有来历</h3>
+      <p>回迁户钉在新墙上的旧门牌、凌晨两点还亮灯的便利店、旧仓库钢架改的商场、1998 年种下的银杏……</p></div>
+    <div class="card"><span class="tag">城市纪事</span><h3>带人物的抉择</h3>
+      <p>月份推进会收到 9 封城市简报，每个选择都有回执并写进编年史；6 个章节随发展解锁。剧情从不强制。</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>故事从这里开始</h2>
+  <div class="card story">
+    <p>2026 年 1 月，岚湾市南岸。市规划局把这片闲置了十二年的填海地交到你手上，
+      批复只有一句话。第一车沥青铺下去，最早的车辙是混凝土搅拌车留下的。</p>
+    <p>后来，施工队老赵问要不要加夜班；社区代表陈姐带着二十几个签名，想让规划路绕开那棵老银杏；
+      公交 17 路想延长到南岸，对方在电话里问「你们那边现在晚上还有人走吗」……
+      这些都没有标准答案，城市也不会因为你没回复就停下。</p>
+    <p>批复上那句「剩下的你自己定」，现在听起来像一句很重的托付。</p>
+  </div>
+</section>
+
+<section>
+  <h2>两种版本，同一个城市</h2>
+  <table>
+    <tr><th></th><th>网页版</th><th>C / Win32 GDI 原生版</th></tr>
+    <tr><td>怎么打开</td><td>点上方按钮，浏览器直接玩</td><td>下载 exe 双击，或自己编译源码</td></tr>
+    <tr><td>依赖</td><td>零依赖，单个 HTML 文件</td><td>零第三方库，仅 Windows API</td></tr>
+    <tr><td>适合</td><td>想马上玩、想改前端逻辑</td><td>想读 C 源码、学习 Win32 绘图</td></tr>
+    <tr><td>内容</td><td colspan="2">玩法、数值、建筑档案与故事完全一致</td></tr>
+  </table>
+  <p style="margin-top:18px;color:var(--sub);font-size:13.5px">
+    想自己编译 C 版：<code>cl /nologo /O2 /utf-8 cityscape.c /link /SUBSYSTEM:WINDOWS user32.lib gdi32.lib</code>，
+    或 <code>gcc -O2 -std=c99 cityscape.c -o cityscape.exe -mwindows -lgdi32 -luser32</code>。
+    exe 是 Windows 原生程序，下载后若被浏览器或 SmartScreen 提示，选择「保留 / 仍要运行」即可。</p>
+</section>
+
+<section>
+  <h2>浏览者怎么打开</h2>
+  <div class="steps">
+    <div class="step"><h3>在线玩（最省事）</h3><p>点页面顶部的「立即开始游戏」，或访问
+      <code>/cityscape.html</code>。手机也能打开，但鼠标拖拽体验更好。</p></div>
+    <div class="step"><h3>下载网页版到本地</h3><p>在 GitHub 仓库点 <code>cityscape.html</code> →
+      「Raw」→ 另存为 .html → 双击用浏览器打开，完全离线。</p></div>
+    <div class="step"><h3>玩 C 原生版</h3><p>到 Releases 下载 <code>cityscape.exe</code> 双击运行；
+      存档会生成在 exe 同目录。</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>常用操作</h2>
+  <p style="color:var(--sub);font-size:14px;margin:0 0 14px">
+    <span class="kbd">左键 / 拖拽</span> 建造　<span class="kbd">右键拖动</span> 平移　<span class="kbd">滚轮</span> 缩放　
+    <span class="kbd">R</span> 马路　<span class="kbd">X</span> 拆除　<span class="kbd">I</span> 查询　
+    <span class="kbd">1–9</span> 选工具　<span class="kbd">空格</span> 暂停　<span class="kbd">N</span> 昼夜　
+    <span class="kbd">F</span> 全览　<span class="kbd">Ctrl+S</span> 保存</p>
+  <p style="color:var(--sub);font-size:13.5px;margin:0">左侧面板可切换「无限资金 · 自由沙盒」、
+    「自动昼夜」、「显示网格」，以及保存 / 读取 / 生成示范街区 / 清空地图。默认无限资金，关掉就是挑战模式。</p>
+</section>
+
+<footer>
+  自由造城 · 岚湾南岸　·　<a href="https://github.com/zheng697891/lanwan-cityscape" target="_blank" rel="noopener">查看源码与完整介绍</a>
+  <br>由 GitHub Pages 托管 · 网页版与 C 版均为零第三方依赖
+</footer>
+
+</div>
+</body>
+</html>
